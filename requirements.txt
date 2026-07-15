@@ -1,0 +1,13 @@
+Django==6.0.7
+djangorestframework==3.17.1
+celery==5.6.3
+redis==8.0.1
+django-redis==7.0.0
+django-silk==5.5.0
+PyJWT==2.7.0
+
+# transitive, pinned for reproducibility
+amqp==5.3.1
+billiard==4.2.4
+kombu==5.6.2
+vine==5.1.0
