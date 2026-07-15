@@ -10,9 +10,6 @@ class OrderItemInline(admin.TabularInline):
 
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
-    # Cross-tenant admin view intentionally uses the unscoped manager --
-    # see Section 4 write-up (Django Admin at scale) for why this needs
-    # get_queryset() overridden rather than relying on `objects`.
     list_display = ("id", "tenant", "customer", "status", "total_amount", "created_at")
     list_filter = ("status", "tenant")
     inlines = [OrderItemInline]

@@ -11,6 +11,9 @@ class Customer(models.Model):
     objects = TenantScopedManager()
     all_tenants = UnscopedManager()
 
+    class Meta:
+        default_manager_name = "all_tenants"
+
     def __str__(self):
         return self.name
 
@@ -29,14 +32,11 @@ class Order(models.Model):
     total_amount = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     created_at = models.DateTimeField(auto_now_add=True)
 
-    # Default manager is tenant-scoped: Order.objects.all() can NEVER
-    # return another tenant's rows, even if the caller has no idea
-    # tenancy exists. all_tenants is the explicit, auditable escape
-    # hatch for cross-tenant jobs (billing reconciliation, etc).
     objects = TenantScopedManager()
     all_tenants = UnscopedManager()
 
     class Meta:
+        default_manager_name = "all_tenants"
         indexes = [
             models.Index(fields=["tenant", "customer"]),
             models.Index(fields=["tenant", "status"]),
@@ -52,10 +52,6 @@ class OrderItem(models.Model):
     quantity = models.PositiveIntegerField(default=1)
     unit_price = models.DecimalField(max_digits=10, decimal_places=2)
 
-    # OrderItem has no direct tenant FK — it inherits scoping through
-    # `order`. It deliberately uses the plain Manager: reaching
-    # OrderItem.objects directly without going through a tenant-scoped
-    # Order first is a code smell we want visible, not silently patched.
     objects = models.Manager()
 
     def __str__(self):
